@@ -1,0 +1,19 @@
+skills/hc/SKILL.md
+  s_ebb0b93c014308::t_aa3475932ece44 1-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "338d67f86ffdc713647f79cc1e43fd2e8a68f900",
+  "prompts": {},
+  "sessions": {
+    "s_ebb0b93c014308": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b5fc6b54-4ded-4da1-93b6-df9c04ba513f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dave Laird <kiwiupover@gmail.com>"
+    }
+  }
+}
