@@ -68,6 +68,7 @@ link skills/writing-for-agents        "$HOME/.claude/skills/writing-for-agents"
 link skills/codebase-design           "$HOME/.claude/skills/codebase-design"
 link skills/daily-brief-writer        "$HOME/.claude/skills/daily-brief-writer"
 link claude/commands/review-code.md   "$HOME/.claude/commands/review-code.md"
+link claude/hooks/speak-spoken.sh     "$HOME/.claude/hooks/speak-spoken.sh"
 
 # Codex skills
 link skills/unslop                    "$HOME/.codex/skills/unslop"
