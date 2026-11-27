@@ -1,0 +1,30 @@
+claude/hooks/speak-spoken.sh
+  s_02e5beef982cbb::t_aafb1ab29bb306 4
+  s_02e5beef982cbb::t_ca9966ad5e357f 13
+  s_02e5beef982cbb::t_1f86b5d1b571ba 5,14
+  s_02e5beef982cbb::t_b395a71e624284 61-65,75-80
+  s_02e5beef982cbb::t_9b91de56af5cd5 17,20-21,30,53,120,124-125
+  s_02e5beef982cbb::t_423384f53adaf8 7,31-32,48-50,83,119,123,126
+  s_02e5beef982cbb::t_3f353652989e16 1-3,10-12,84-118,121-122,127-128
+  s_02e5beef982cbb::t_bca15baec1b7c8 8-9,18-19,33-47,67
+  s_02e5beef982cbb::t_877524c57c3505 6
+  s_02e5beef982cbb::t_94996e75b124e9 15-16,22-29,51-52,54-60,66,68-74,81-82
+link.sh
+  s_02e5beef982cbb::t_db9c2f2f2015b9 71
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d820fa999b701d11e79555c3653ebb9e7255930f",
+  "prompts": {},
+  "sessions": {
+    "s_02e5beef982cbb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bf338101-9f6f-4b83-adb0-b719c5d8f643",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dave Laird <kiwiupover@gmail.com>"
+    }
+  }
+}
