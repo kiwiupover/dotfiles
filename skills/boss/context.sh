@@ -16,7 +16,7 @@ case "${1:-}" in
     ledger="${2:?usage: context.sh compact <ledger>}"
     # The helper must be waiting before compaction starts.
     hc run --bg --rm --no-notify --name "resume-$me" bash "$self" resume "$me" "$ledger" >/dev/null
-    hc send "$me" "/compact Keep the boss role, the ledger path $ledger and every live worker's name." >/dev/null
+    hc send "$me" "/compact Keep the boss role, the ledger path $ledger and every live builder's name." >/dev/null
     echo "Compaction queued. End your turn now."
     ;;
   resume)

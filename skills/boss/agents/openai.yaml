@@ -1,4 +1,4 @@
 interface:
   display_name: "Boss"
-  short_description: "Direct Codex workers in Herdr tabs and review their code"
-  default_prompt: "Use $boss to split this work across Codex workers and review it with the council."
+  short_description: "Direct Codex builders in Herdr tabs and review their code against the plan"
+  default_prompt: "Use $boss to split this plan across Codex builders and review it with the council."
