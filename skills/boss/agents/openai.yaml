@@ -1,0 +1,4 @@
+interface:
+  display_name: "Boss"
+  short_description: "Direct Codex workers in Herdr tabs and review their code"
+  default_prompt: "Use $boss to split this work across Codex workers and review it with the council."

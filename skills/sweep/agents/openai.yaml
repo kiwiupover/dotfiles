@@ -1,0 +1,5 @@
+interface:
+  display_name: "Sweep"
+  short_description: "Clean up stale worktrees and temp agent docs"
+policy:
+  allow_implicit_invocation: false

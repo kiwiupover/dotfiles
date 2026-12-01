@@ -140,11 +140,17 @@ Agent skills live in `skills/`, and `link.sh` links each one into the agent that
 
 | Skill | Linked into |
 |---|---|
-| `blast-radius`, `bro`, `handoff`, `review-code`, `python-code-review` | `~/.claude/skills/` |
+| `blast-radius`, `bro`, `handoff`, `review-code`, `python-code-review`, `writing-for-agents`, `codebase-design`, `daily-brief-writer` | `~/.claude/skills/` |
+| `polish`, `planning-council`, `boss`, `file-pr`, `babysit-pr`, `html-diagram`, `sweep` | `~/.claude/skills/` |
 | `/review-code` command (`claude/commands/review-code.md`) | `~/.claude/commands/` |
-| `unslop` | `~/.claude/skills/` and `~/.codex/skills/` |
+| `unslop`, `in-your-own-words`, `council`, `leaving-pr-comments` | `~/.claude/skills/` and `~/.codex/skills/` |
 | `grilling`, `grill-me`, `domain-modeling` | `~/.codex/skills/` |
+| Global agent guide (`global/AGENTS.md`) | `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md` |
 
 `grilling`, `grill-me` and `domain-modeling` are adapted from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, see `skills/LICENSE-mattpocock-skills`).
+
+`sweep` reads its workspace root from `SWEEP_ROOT` in `.env`.
+
+`council` and `leaving-pr-comments` are adapted from [t3dotgg/tstack](https://github.com/t3dotgg/tstack) (MIT, see `skills/LICENSE-tstack`).
 
 Not tracked: skills installed by a tool (`find-skills`, `herdr`, `hey`, `impeccable`), skills synced from claude.ai, and work-specific skills.
