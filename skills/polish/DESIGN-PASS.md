@@ -1,6 +1,6 @@
 # Design pass
 
-The architecture checklist shared by `architecture-review` (run on a diff) and `architecture-plan` (run on a plan). Each check applies to both: for a diff, judge the code as written; for a plan, write out the interface the plan implies and judge that.
+The architecture checklist shared by `polish` (run on a diff) and `planning-council` (run on a plan, by its council members and in its quick mode). Each check applies to both: for a diff, judge the code as written; for a plan, write out the interface the plan implies and judge that.
 
 Load the `codebase-design` skill first and use its vocabulary exactly: **module**, **interface**, **implementation**, **depth**, **deep**, **shallow**, **seam**, **adapter**, **leverage**, **locality**. Read its `~/.claude/skills/codebase-design/DEEPENING.md` for dependency categories when a module does I/O.
 
@@ -10,7 +10,7 @@ Read `GLOSSARY.md` and `docs/adr/` when they exist, plus every AGENTS.md, CLAUDE
 
 ## Checks
 
-1. **Inventory.** List every module the change adds or whose interface it changes: functions, hooks, classes, components, endpoints, tables, events. Every later check runs against this list.
+1. **Inventory.** List every interface the change adds or changes: a module, class, function, hook or component exported for others, table, enum, event, workflow, task, or endpoint. Every later check runs against this list. This is the **reuse inventory**: for every module or concept the change adds, find the closest existing abstraction on the main branch and cite its file and line. Reuse it, or record one sentence on why not; that sentence becomes a code comment at the break. A reuse that would blur two concepts isn't a hit.
 2. **Deletion test.** Imagine deleting each new module. If its complexity reappears across callers, it earns its keep. If the complexity just moves, it's a pass-through: inline it.
 3. **Depth.** Write down everything a caller must know to use the module: parameters, flags, ordering rules, error modes, required config, performance traps. When that list is nearly as long as the implementation, the module is shallow. Ask: can the interface lose a method, a parameter, a mode?
 4. **Seams.** A new port, dependency injection, strategy, or injected prop with only one adapter is a hypothetical seam: remove it. A seam is real when two adapters exist (usually production and test). Also flag leaks: callers that depend on internals, call ordering, or data shapes the module should hide.

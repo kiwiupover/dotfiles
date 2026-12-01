@@ -1,0 +1,3 @@
+interface:
+  display_name: "HTML diagram"
+  short_description: "Build an HTML diagram in the house design system"

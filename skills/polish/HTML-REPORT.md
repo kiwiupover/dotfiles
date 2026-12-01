@@ -1,6 +1,6 @@
 # HTML Report Format
 
-Used by `architecture-review` and `architecture-plan` when the user asks for a visual. Write the report to `<tmpdir>/architecture-review-<timestamp>.html` (or `architecture-plan-<timestamp>.html`), where `<tmpdir>` is `$TMPDIR`, falling back to `/tmp`, so nothing lands in the repo. Open it with `open <path>` and give the user the absolute path.
+Used by `polish` and `planning-council`'s quick mode when the user asks for a visual. Write the report to `<tmpdir>/polish-<timestamp>.html` (or `planning-council-<timestamp>.html`), where `<tmpdir>` is `$TMPDIR`, falling back to `/tmp`, so nothing lands in the repo. Open it with `open <path>` and give the user the absolute path.
 
 The report is rendered as a single self-contained HTML file in the OS temp directory. Tailwind and Mermaid both come from CDNs. Mermaid handles graph-shaped diagrams reliably; hand-built divs and inline SVG handle the more editorial visuals (mass diagrams, cross-sections).
 
@@ -15,14 +15,24 @@ The report is rendered as a single self-contained HTML file in the OS temp direc
     <script src="https://cdn.tailwindcss.com"></script>
     <script type="module">
       import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
-      mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "loose" });
+      mermaid.initialize({
+        startOnLoad: true,
+        theme: "neutral",
+        securityLevel: "loose",
+      });
     </script>
     <style>
       /* small custom layer for things Tailwind doesn't cover cleanly:
          dashed seam lines, hand-drawn-feeling arrow heads, etc. */
-      .seam { stroke-dasharray: 4 4; }
-      .leak { stroke: #dc2626; }
-      .deep { background: linear-gradient(135deg, #0f172a, #1e293b); }
+      .seam {
+        stroke-dasharray: 4 4;
+      }
+      .leak {
+        stroke: #dc2626;
+      }
+      .deep {
+        background: linear-gradient(135deg, #0f172a, #1e293b);
+      }
     </style>
   </head>
   <body class="bg-stone-50 text-slate-900 font-sans">
@@ -117,6 +127,6 @@ Use the `codebase-design` vocabulary exactly, as DESIGN-PASS.md lists it. When a
 - "Deepen: one interface, one place to test."
 - "Two adapters justify the seam: HTTP in prod, in-memory in tests."
 
-**Wins bullets** name the gain in glossary terms: *"locality: bugs concentrate in one module"*, *"leverage: one interface, N call sites"*, *"interface shrinks; implementation absorbs the wrappers"*.
+**Wins bullets** name the gain in glossary terms: _"locality: bugs concentrate in one module"_, _"leverage: one interface, N call sites"_, _"interface shrinks; implementation absorbs the wrappers"_.
 
 State each point directly. If a sentence could be a bullet, make it a bullet. If a bullet could be cut, cut it.

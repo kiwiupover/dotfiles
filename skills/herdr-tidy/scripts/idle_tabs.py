@@ -1,52 +1,88 @@
 #!/usr/bin/env python3
-"""List, or close, Herdr tabs in the current workspace whose agents have all finished.
+"""List, or close, tabs in the caller's Herdr space whose agents have all finished.
 
-A tab qualifies only when every pane in it runs an agent (Claude, Codex, ...) that is idle or done.
-Tabs with a plain shell, a server or an unknown pane are never touched, nor is the caller's own tab.
+A tab qualifies only when every terminal in it runs an agent that is idle or done, and so does every
+helper that would end with it. The caller's own tab is never touched.
 
-  idle_tabs.py            print the qualifying tabs as JSON
-  idle_tabs.py --close    close them, then print what was closed
+  idle_tabs.py                     print the qualifying tabs as JSON
+  idle_tabs.py --close             close all of them, then print what was closed
+  idle_tabs.py --close TAB_ID ...  close only these, each only if it still qualifies
 """
 
 import json
+import os
 import subprocess
 import sys
 
 FINISHED = {"idle", "done"}
 
 
-def herdr(*args: str) -> dict:
-    output = subprocess.run(["herdr", *args], capture_output=True, text=True, check=True).stdout
-    return json.loads(output)["result"]
+def run(*args: str) -> str:
+    return subprocess.run(args, capture_output=True, text=True, check=True).stdout
+
+
+def helpers_of(address: str, terminals: list[dict]) -> list[dict]:
+    """Live terminals that would end when `address` ends, at any depth."""
+    found = []
+    for child in terminals:
+        if child.get("parent") != address or child["state"] != "live":
+            continue
+        if json.loads(run("hc", "get", child["address"]))["die_with_parent"]:
+            found += [child, *helpers_of(child["address"], terminals)]
+    return found
 
 
 def idle_tabs() -> list[dict]:
-    current = herdr("pane", "current")["pane"]
-    panes_by_tab: dict[str, list[dict]] = {}
-    for pane in herdr("pane", "list")["panes"]:
-        panes_by_tab.setdefault(pane.get("tab_id", ""), []).append(pane)
+    me = os.environ.get("HC_TERMINAL_ID")
+    spaces = json.loads(run("herdr-app", "ls"))["spaces"]
+    mine = [
+        (space, tab)
+        for space in spaces
+        for tab in space["tabs"]
+        if any(t["terminal"] == me for t in tab["terminals"])
+    ]
+    if not mine:
+        sys.exit("This terminal is not in a Herdr tab, so there is no space to tidy.")
+    space, own_tab = mine[0]
+    terminals = json.loads(run("hc", "ls", "--json"))["terminals"]
     tabs = []
-    for tab in herdr("tab", "list")["tabs"]:
-        if tab["workspace_id"] != current["workspace_id"] or tab["tab_id"] == current["tab_id"]:
+    for tab in space["tabs"]:
+        panes = tab["terminals"]
+        if tab["id"] == own_tab["id"] or not panes:
             continue
-        panes = panes_by_tab.get(tab["tab_id"], [])
-        if panes and all(pane.get("agent") and pane.get("agent_status") in FINISHED for pane in panes):
-            tabs.append(
-                {
-                    "tab_id": tab["tab_id"],
-                    "label": tab["label"],
-                    "agents": [f'{pane["agent"]} ({pane["agent_status"]}): {pane.get("terminal_title_stripped", "")}' for pane in panes],
-                }
-            )
+        if not all(t["app"] and t["status"] in FINISHED for t in panes):
+            continue
+        helpers = [h for t in panes for h in helpers_of(t["terminal"], terminals)]
+        if any(h.get("status") not in FINISHED or h["address"] == me for h in helpers):
+            continue
+        tabs.append(
+            {
+                "tab_id": tab["id"],
+                "name": tab["name"],
+                "terminals": [{k: t[k] for k in ("terminal", "name", "app", "status")} for t in panes],
+                "helpers": [h["address"] for h in helpers],
+            }
+        )
     return tabs
 
 
 def main() -> None:
+    args = sys.argv[1:]
+    if args and args[0] != "--close":
+        sys.exit(__doc__)
     tabs = idle_tabs()
-    if "--close" in sys.argv[1:]:
-        for tab in tabs:
-            subprocess.run(["herdr", "tab", "close", tab["tab_id"]], capture_output=True, check=True)
-    print(json.dumps({"closed" if "--close" in sys.argv[1:] else "idle": tabs}, indent=2))
+    if not args:
+        print(json.dumps({"idle": tabs}, indent=2))
+        return
+    wanted = args[1:]
+    if wanted:
+        skipped = sorted(set(wanted) - {tab["tab_id"] for tab in tabs})
+        tabs = [tab for tab in tabs if tab["tab_id"] in wanted]
+    else:
+        skipped = []
+    for tab in tabs:
+        run("herdr-app", "do", "tab.close", json.dumps({"id": tab["tab_id"], "confirmed": True}))
+    print(json.dumps({"closed": tabs, "no_longer_qualifies": skipped}, indent=2))
 
 
 if __name__ == "__main__":

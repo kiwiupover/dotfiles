@@ -1,18 +1,11 @@
----
-name: architecture-plan
-description: Use this skill when the user say 'architecture plan' or 'plan architecture' or when the planning mode is active
----
+# Quick mode
 
-# Architecture plan
+Review a plan before any code exists, without a council, and update the plan so the code starts in the right shape. You run the checklist in [DESIGN-PASS.md](../polish/DESIGN-PASS.md), which polish later runs on the code, plus polish's passes adapted to a plan. Write normally; the spoken part belongs to the council session.
 
-Review a plan before any code exists, and update the plan so the code starts in the right shape: deep modules behind small interfaces, seams only where something varies, and libraries used to their full extent instead of rebuilt.
-
-This skill runs the design checklist in [DESIGN-PASS.md](../architecture-review/DESIGN-PASS.md), which `architecture-review` later runs on the code, plus [polish](../polish/SKILL.md)'s passes adapted to a plan.
-
-## Choose the mode
+## Choose the output
 
 - **Update** (default): edit the plan file in place. Plan mode allows writes to the plan file, so this works mid-planning.
-- **Review**: "findings only", "review only", or "keep the plan as is". Return findings and leave every file as it was.
+- **Findings only**: "findings only", "review only", or "keep the plan as is". Return findings and leave every file as it was.
 
 ## Find the plan
 
@@ -33,10 +26,10 @@ Run every check in DESIGN-PASS.md against the modules the plan proposes. Plans d
 
 ## Polish passes, run on the plan
 
-Run polish's passes against the plan. On a plan they mean:
+Run [polish](../polish/SKILL.md)'s passes against the plan. On a plan they mean:
 
 - **Correctness**: edge cases, ordering, timing, async, and error paths the plan doesn't account for; mismatches with the contracts of the code it calls.
-- **Conventions**: existing helpers, patterns, and installed dependencies the plan should reuse. Plans often propose building what already exists, so search the repo.
+- **Conventions**: existing helpers, patterns, and installed dependencies the plan should reuse.
 - **Simplicity**: steps, options, flags, or configuration nobody needs yet; features larger than what was asked for.
 - **Generalization**: a third variation of an existing pattern that should be folded in, only when it's a strict improvement.
 - **Double check**: auth, PII and logging, migrations and backfills, compatibility for existing consumers, performance on hot paths, timeouts and retries, rollout and feature flags.
@@ -57,7 +50,8 @@ In update mode, edit the plan so it reads as one coherent plan, with findings wo
 
 - Change the steps, files, and interfaces in place where findings apply.
 - Add or update a **Library map** section listing each library feature the plan relies on.
-- Add or update a **Design decisions** section: one line per decision, naming the principle (for example "Merged `useVisitTimer` into `useVisitSession`: deletion test — the timer's complexity reappeared in both callers"). `architecture-review` checks the code against this section later.
+- Add or update a **Design decisions** section: one line per decision, naming the principle (for example "Merged `useVisitTimer` into `useVisitSession`: deletion test — the timer's complexity reappeared in both callers"). Polish's design pass checks the code against this section later.
+- Add or update the reuse inventory from DESIGN-PASS.md check 1.
 - Keep the review itself in chat; the plan holds only the resulting decisions.
 
 Then report in chat:
@@ -67,8 +61,8 @@ Then report in chat:
 - **Questions**: decisions waiting on the user.
 - **Suggestions**: improvements left out of scope, such as neighborhood deepening opportunities, and why each would help.
 
-In review mode, report the same sections and say what you'd change in the plan.
+In findings-only mode, report the same sections and say what you'd change in the plan.
 
 ## Visual report
 
-When the user asks for a visual, an HTML report, or diagrams ("architecture plan, visual"), also write the report described in [HTML-REPORT.md](../architecture-review/HTML-REPORT.md), with one card per design finding.
+When the user asks for a visual, an HTML report, or diagrams ("architecture plan, visual"), also write the report described in [HTML-REPORT.md](../polish/HTML-REPORT.md), with one card per design finding.
