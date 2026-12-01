@@ -1,0 +1,41 @@
+skills/boss/BUILDER.md
+  s_d317b40f4acebf::t_c099b545a7699b 9
+link.sh
+  s_d317b40f4acebf::t_bb3c69cbfcd2a8 80-82
+skills/babysit-pr/scripts/pr-wait
+  s_d317b40f4acebf::t_53f75074db318f 63
+skills/boss/SKILL.md
+  s_d317b40f4acebf::t_3a7ab360a0c74d 36
+  s_d317b40f4acebf::t_090d2ea79f7591 32
+  s_d317b40f4acebf::t_0c5beda77dd2f5 57
+skills/sweep/audit.sh
+  s_d317b40f4acebf::t_817a39d119ff7d 61
+skills/polish/SKILL.md
+  s_d317b40f4acebf::t_174e3f135554e4 11
+skills/council/SKILL.md
+  s_d317b40f4acebf::t_ac43170495fdf7 30,32
+skills/hc/SKILL.md
+  s_d317b40f4acebf::t_02d6e528e2a0d9 10
+README.md
+  s_d317b40f4acebf::t_16654d1ab8404e 152-153,155-160
+  s_d317b40f4acebf::t_aeef5692e8b76e 154
+  s_d317b40f4acebf::t_4b95cd9e130f72 144
+skills/polish/DESIGN-PASS.md
+  s_d317b40f4acebf::t_106ce69ba09d9e 9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "cee1c3553f5738a8d7d4ee5c6ffd5fcff2a4b34a",
+  "prompts": {},
+  "sessions": {
+    "s_d317b40f4acebf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4d41728f-4483-4d57-83d1-52de4305fbba",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dave Laird <kiwiupover@gmail.com>"
+    }
+  }
+}
