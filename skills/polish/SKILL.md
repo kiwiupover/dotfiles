@@ -8,7 +8,7 @@ compatibility: Requires git.
 
 Evaluate the branch against what a careful senior engineer would merge: correct, idiomatic to this codebase, as simple as possible, safe, and well-shaped. Well-shaped code has deep modules behind small interfaces, seams only where something actually varies, and libraries used to their full extent rather than rebuilt.
 
-Polish always; also convene the council (the `council` skill) when the change adds a concept, changes stored data or a public interface, or is costly to reverse. Run polish first so the council reviews fixed code.
+Polish always. When the user runs polish directly, not through `council` or a boss builder, also convene the council (the `council` skill) when the change adds a concept, changes stored data or a public interface, or is costly to reverse. Run polish first so the council reviews fixed code.
 
 ## Choose the mode
 

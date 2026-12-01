@@ -141,7 +141,7 @@ Agent skills live in `skills/`, and `link.sh` links each one into the agent that
 | Skill | Linked into |
 |---|---|
 | `blast-radius`, `bro`, `handoff`, `review-code`, `python-code-review`, `writing-for-agents`, `codebase-design`, `daily-brief-writer` | `~/.claude/skills/` |
-| `polish`, `planning-council`, `boss`, `file-pr`, `babysit-pr`, `html-diagram`, `sweep` | `~/.claude/skills/` |
+| `polish`, `planning-council`, `boss`, `file-pr`, `babysit-pr`, `html-diagram`, `sweep`, `hc`, `herdr-app`, `herdr-tidy` | `~/.claude/skills/` |
 | `/review-code` command (`claude/commands/review-code.md`) | `~/.claude/commands/` |
 | `unslop`, `in-your-own-words`, `council`, `leaving-pr-comments` | `~/.claude/skills/` and `~/.codex/skills/` |
 | `grilling`, `grill-me`, `domain-modeling` | `~/.codex/skills/` |
@@ -149,7 +149,15 @@ Agent skills live in `skills/`, and `link.sh` links each one into the agent that
 
 `grilling`, `grill-me` and `domain-modeling` are adapted from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, see `skills/LICENSE-mattpocock-skills`).
 
-`sweep` reads its workspace root from `SWEEP_ROOT` in `.env`.
+`sweep` reads its workspace root from `SWEEP_ROOT` in `.env`. `html-diagram` expects a design-system checkout at `~/code/design-system/` and the `show-me` skill at `~/.agents/skills/show-me/`.
+
+`link.sh` links `claude/hooks/speak-spoken.sh`, which reads `<spoken>` replies aloud, but Claude Code runs it only once it is registered. Add it to the `hooks` object in `~/.claude/settings.json`. If a `Stop` array already exists, append the inner object to it instead of adding a second `Stop` key:
+
+```json
+"Stop": [
+  { "hooks": [{ "type": "command", "command": "bash \"$HOME/.claude/hooks/speak-spoken.sh\"", "timeout": 10 }] }
+]
+```
 
 `council` and `leaving-pr-comments` are adapted from [t3dotgg/tstack](https://github.com/t3dotgg/tstack) (MIT, see `skills/LICENSE-tstack`).
 

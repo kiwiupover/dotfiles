@@ -6,7 +6,7 @@ Follow every `AGENTS.md` on the paths you touch.
 
 1. **Implement** the task.
 2. **Validate.** Run the tests, lint, type and format checks that cover your change, as the owning subproject's `AGENTS.md` names them, and add tests for new behavior. Prove the change works by running the code path it changes. Done when every check is green or fails only as listed under Baseline failures.
-3. **Review.** Read `~/.claude/skills/polish/SKILL.md` and run it in edit mode at the contained design-edit level.
+3. **Review.** Read `~/.claude/skills/polish/SKILL.md` and run it in edit mode at the contained design-edit level. Skip its council step: the orchestrator convenes the council.
 4. **Revalidate** the final code with step 2's checks.
 
 Later messages from the orchestrator carry review fixes: apply them, run steps 2 and 4, and report again.

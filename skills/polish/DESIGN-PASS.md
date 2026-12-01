@@ -6,7 +6,7 @@ Load the `codebase-design` skill first and use its vocabulary exactly: **module*
 
 ## Project context
 
-Read `GLOSSARY.md` when they exist, plus every AGENTS.md, or CLAUDE.md covering the touched directories. Name modules with the project's domain words it only when the friction is real, and say so when you do.
+Read `GLOSSARY.md` and `docs/adr/` when they exist, plus every AGENTS.md, CLAUDE.md, or CONTRIBUTING.md covering the touched directories. Name modules with the project's domain words. Treat what an ADR settled as settled; reopen it only when the friction is real, and say so when you do.
 
 ## Checks
 

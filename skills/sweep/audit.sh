@@ -58,6 +58,7 @@ for k in "${keep[@]}"; do
         elif [[ "$pr" == *OPEN ]]; then tier=open-pr
         elif (( modified > 0 )); then tier=dirty
         elif (( unpushed > 0 || untracked > 0 )); then tier=check
+        elif [[ $in_main == no && "$pr" != *MERGED && "$pr" != *CLOSED ]]; then tier=check
         else tier=safe
         fi
         printf '%s\tworktree\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \

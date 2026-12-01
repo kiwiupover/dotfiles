@@ -29,11 +29,11 @@ If `used` prints nothing, say once that you can't read your context, and carry o
 
 Use the plan the user names, or the one `planning-council` wrote for this work. With none, write one to `/tmp/boss/<topic>/plan.md`: the goal, the steps, and a **Design decisions** section, one line per decision with its reason. Record the plan's path in the ledger.
 
-Split the plan into tasks with disjoint file scopes, one builder each; use one builder when the work doesn't split cleanly. Done when every task in the ledger has a builder name, a scope, a done criterion and the tasks it waits on.
+Split the plan into tasks with disjoint file scopes, one builder each; use one builder when the work doesn't split cleanly, or for a task that waits on more than one other task together with those tasks. Done when every task in the ledger has a builder name, a scope, a done criterion and the tasks it waits on.
 
 ## 2. Prepare workspaces
 
-A single builder on a clean checkout works in place. Give each concurrent builder its own worktree and branch (`git worktree add -b <branch> <path> origin/main`). Builders have no network, so install dependencies there yourself (`bin/setup` or the subproject's install). Done when each workspace runs its checks, with inherited failures recorded in the ledger as the baseline.
+A single builder on a clean checkout works in place. Give each concurrent builder its own worktree and branch (`git worktree add -b <branch> <path> origin/main`). A task that waits on another starts in that task's workspace once it is accepted, not from `origin/main`, so it builds on the accepted code. Builders have no network, so install dependencies there yourself (`bin/setup` or the subproject's install). Done when each workspace runs its checks, with inherited failures recorded in the ledger as the baseline.
 
 ## 3. Brief and launch
 
@@ -54,7 +54,7 @@ Follow ~/.claude/skills/boss/BUILDER.md.
 Get the space id from `herdr-app ls` and launch each builder whose dependencies are accepted:
 
 ```sh
-hc run --bg --name build-<slug> --cwd <workspace> --label herdr.space=<id> codex -p worker -m gpt-6.2-sol -c model_reasoning_effort="medium" "Read /tmp/boss/<topic>/<slug>/brief.md and follow it."
+hc run --bg --name build-<slug> --cwd <workspace> --label herdr.space=<id> codex --no-daemon -p worker -m gpt-6.2-sol -c model_reasoning_effort="medium" "Read /tmp/boss/<topic>/<slug>/brief.md and follow it."
 ```
 
 Herdr names these tabs by number. Rename your own tab to `boss <topic>` when you run in one, and each builder's tab to `bd <slug>` as soon as it opens:
