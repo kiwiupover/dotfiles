@@ -1,0 +1,37 @@
+skills/boss/WORKER.md
+  s_d317b40f4acebf::t_184f711638cad8 3
+skills/boss/SKILL.md
+  s_d317b40f4acebf::t_f1100da5b3431c 8,10,12,14,16,22-23,30-32,36,40,49,54,57,60,65,70,77,81,85,87,91,95,98,104
+  s_d317b40f4acebf::t_fd0607d64fa588 51,76
+skills/council/SKILL.md
+  s_d317b40f4acebf::t_938b269fc70901 39-48
+  s_d317b40f4acebf::t_c3184b30488128 18
+  s_d317b40f4acebf::t_2ab96badddc2d8 28
+  s_d317b40f4acebf::t_4cf8a522c12101 68
+  s_d317b40f4acebf::t_d78c7eda7fbba0 20
+  s_d317b40f4acebf::t_2bfb3351dbde80 32
+  s_d317b40f4acebf::t_8297565d27514a 30
+skills/boss/BUILDER.md
+  s_d317b40f4acebf::t_7332d08cb5a739 1-23
+skills/boss/agents/openai.yaml
+  s_d317b40f4acebf::t_12b8d9ad3eec5a 3
+  s_d317b40f4acebf::t_3a0529f7b9bc87 4
+skills/boss/context.sh
+  s_d317b40f4acebf::t_d3b096c79ba433 19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b8aa0ba1ebacbfb10a3ca2f188a9b3b79f87b6c1",
+  "prompts": {},
+  "sessions": {
+    "s_d317b40f4acebf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4d41728f-4483-4d57-83d1-52de4305fbba",
+        "model": "unknown"
+      },
+      "human_author": "Dave Laird <kiwiupover@gmail.com>"
+    }
+  }
+}
